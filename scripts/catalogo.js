@@ -66,6 +66,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Função para exibir itens por filtro
   function displayFilterItems(filterType) {
+    const bottomContainer = document.getElementById("catalogo-bottom");
+    if (bottomContainer) bottomContainer.innerHTML = "";
+
+    // "Chapas" abre direto a lista de chapas, sem o card intermediário
+    if (filterType === "chapas") {
+      displayImagesByGroup("chapas", "Chapas");
+      return;
+    }
+
     const filterMap = filterMaps[filterType] || filterMaps.ambientes;
     const sortedKeys = Array.from(filterMap.keys()).sort();
 
@@ -109,12 +118,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const bottomContainer = document.getElementById("catalogo-bottom");
     bottomContainer.innerHTML = "";
-    bottomContainer.appendChild(
-      createBackButton(() => {
-        displayFilterItems(filterType);
-        bottomContainer.innerHTML = "";
-      })
-    );
+
+    // No filtro de chapas não há nível anterior para voltar
+    if (filterType !== "chapas") {
+      bottomContainer.appendChild(
+        createBackButton(() => {
+          displayFilterItems(filterType);
+          bottomContainer.innerHTML = "";
+        })
+      );
+    }
   }
 
   // Filtra itens por texto
@@ -190,12 +203,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const info = document.createElement("div");
     info.classList.add("image-info");
-    info.innerHTML = `
-      <h3>${item.nome}</h3>
-      <p><strong>Tipo:</strong> ${item.tipo}</p>
-      <p><strong>Material:</strong> ${item.material}</p>
-      <p><strong>Ambientes:</strong> ${item.ambientes.join(", ")}</p>
-    `;
+    if (item.nome === "Chapa") {
+      // Chapas: o nome do material é o destaque; sem "Chapa" nem "Ambientes"
+      info.innerHTML = `
+        <h3>${item.material}</h3>
+        <p><strong>Tipo:</strong> ${item.tipo}</p>
+      `;
+    } else {
+      info.innerHTML = `
+        <h3>${item.nome}</h3>
+        <p><strong>Tipo:</strong> ${item.tipo}</p>
+        <p><strong>Material:</strong> ${item.material}</p>
+        <p><strong>Ambientes:</strong> ${item.ambientes.join(", ")}</p>
+      `;
+    }
 
     imgWrapper.appendChild(img);
     imgWrapper.appendChild(info);
