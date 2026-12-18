@@ -1,9 +1,8 @@
 /* index.css - Arquivo principal que importa e organiza os estilos globais e específicos */
 
-@import url("global.css"); /* Estilos globais e variáveis */
-@import url("components.css"); /* Componentes comuns: header, footer, utilitários */
-@import url("home.css"); /* Estilos específicos para a página inicial */
+@import url("global.css?v=5"); /* Estilos globais e variáveis */
+@import url("components.css?v=5"); /* Componentes comuns: header, footer, utilitários */
+@import url("home.css?v=5"); /* Estilos específicos para a página inicial */
 @import url("catalogo.css"); /* Estilos específicos para a página do catálogo */
 @import url("catalogoadmin.css"); /* Estilos específicos do admin */
 @import url(about.css);
-@import url(blocos/index.css);

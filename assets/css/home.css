@@ -152,6 +152,10 @@
     text-align: left;
   }
 
+  #contacts .address .title {
+    justify-content: flex-start;
+  }
+
   #contacts .social-media {
     order: 2;
     justify-content: center;
@@ -161,5 +165,9 @@
   #contacts .phone {
     order: 3;
     text-align: right;
+  }
+
+  #contacts .phone .title {
+    justify-content: flex-end;
   }
 }
