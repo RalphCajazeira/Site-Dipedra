@@ -133,6 +133,31 @@
   border: 0;
 }
 
+/* Dois mapas: Sede (esquerda) e Showroom (direita) */
+.maps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-4);
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.maps-grid .map-container {
+  width: 100%;
+}
+
+.map-item h3 {
+  margin-bottom: var(--spacing-2);
+  color: var(--color-primary);
+}
+
+@media (min-width: 768px) {
+  .maps-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* Layout para telas maiores */
 
 @media (min-width: 768px) {
