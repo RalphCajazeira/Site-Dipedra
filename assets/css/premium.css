@@ -4,6 +4,7 @@
    ========================================================= */
 
 :root {
+  color-scheme: only light; /* impede o modo escuro forçado do navegador */
   --gold: #b8975a;
   --gold-soft: rgba(184, 151, 90, 0.35);
   --ink: #0b1a2e;
