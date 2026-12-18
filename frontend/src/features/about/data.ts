@@ -14,19 +14,16 @@ export const aboutPageHero = {
 };
 
 export const aboutStoryContent = {
-  eyebrow: "Nossa história",
-  title: "A DiPedra consolidou sua atuação a partir de uma vocação clara: selecionar, beneficiar e entregar pedras naturais com padrão.",
+  eyebrow: "Sobre nós",
+  title: "Dipedra",
   description:
-    "Com base em Camaçari, a empresa cresceu atendendo arquitetos, construtoras e clientes finais que buscam orientação segura na escolha de materiais para obras residenciais e comerciais. A experiência foi se fortalecendo na combinação entre curadoria, beneficiamento e relacionamento próximo com cada projeto.",
+    "Empresa com sede na Bahia dedicada ao ramo de rochas ornamentais há mais de 30 anos. Atua desde a extração de rochas exóticas até a entrega de projetos de alto padrão.",
   paragraphs: [
-    "Nosso trabalho vai além da venda do material: envolve leitura de aplicação, orientação sobre acabamento e apoio para que a pedra certa entre no lugar certo, com o resultado esperado em bancada, revestimento, escada, fachada ou área gourmet.",
-    "A tradição em pedras naturais continua guiando a evolução da marca, agora com uma presença digital mais clara, institucional e alinhada ao que a DiPedra já entrega na prática."
+    "Especialista em mármores, granitos e quartzitos, a Dipedra é o elo entre a natureza e a alta arquitetura. Do fornecimento em larga escala para construtoras ao detalhamento de projetos exclusivos, entregamos soluções sob medida para quem exige o máximo em qualidade e solidez no segmento de pedras naturais.",
+    "Nossa missão é transformar rochas naturais em projetos de excelência com pontualidade, qualidade, sofisticação e funcionalidade, buscando sempre dar uma atenção personalizada aos clientes e fornecedores do mercado nacional e internacional.",
+    "Da mineração à produção de peças ornamentais, Dipedra é sinônimo de competência, confiança, tradição, bom gosto e qualidade."
   ],
-  highlights: [
-    "Tradição em pedras naturais com base em Camaçari",
-    "Atendimento próximo para arquitetos, construtoras e clientes finais",
-    "Curadoria e beneficiamento orientados ao uso real da obra"
-  ],
+  highlights: [] as string[],
   image: travertinoBathroomImage,
   imageAlt:
     "Composição em pedra clara aplicada em banheiro premium, com leitura limpa, corte preciso e acabamento refinado."

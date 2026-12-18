@@ -44,7 +44,7 @@ export const siteNavigation: NavigationItem[] = [
 
 export const heroMetrics: HeroMetric[] = [
   {
-    value: "20+",
+    value: "30+",
     label: "Anos",
     caption: "de presença no mercado"
   },

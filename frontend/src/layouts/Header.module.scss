@@ -137,16 +137,20 @@
     max-height: 0;
     overflow: hidden;
     opacity: 0;
+    visibility: hidden;
     transition:
       max-height 220ms ease,
       opacity 180ms ease,
-      padding-bottom 180ms ease;
+      padding-bottom 180ms ease,
+      visibility 0s linear 220ms;
   }
 
   .mobileMenuOpen {
     max-height: 520px;
     opacity: 1;
+    visibility: visible;
     padding-bottom: 20px;
+    transition-delay: 0s;
   }
 
   .navMobile {

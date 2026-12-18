@@ -19,11 +19,13 @@ export function AboutStorySection() {
               ))}
             </div>
 
-            <ul className={styles.highlights} aria-label="Destaques institucionais">
-              {aboutStoryContent.highlights.map((highlight, index) => (
-                <li key={`${index}-${highlight}`}>{highlight}</li>
-              ))}
-            </ul>
+            {aboutStoryContent.highlights.length > 0 && (
+              <ul className={styles.highlights} aria-label="Destaques institucionais">
+                {aboutStoryContent.highlights.map((highlight, index) => (
+                  <li key={`${index}-${highlight}`}>{highlight}</li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <SurfaceCard className={styles.visual}>

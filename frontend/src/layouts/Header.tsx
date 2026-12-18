@@ -28,7 +28,7 @@ export function Header() {
   return (
     <header className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}>
       <div className={styles.inner}>
-        <Link className={styles.brand} to="/" aria-label="DiPedra - página inicial">
+        <Link className={styles.brand} to="/" aria-label="Dipedra - página inicial">
           <span className={styles.brandMark}>Di</span>
           <span className={styles.brandWord}>Pedra</span>
         </Link>
