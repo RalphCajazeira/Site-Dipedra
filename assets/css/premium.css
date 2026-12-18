@@ -1,0 +1,613 @@
+/* =========================================================
+   premium.css — camada visual "premium" (carregada por último)
+   Para desfazer: remova o @import em index.css/catalogo.css.
+   ========================================================= */
+
+:root {
+  --gold: #b8975a;
+  --gold-soft: rgba(184, 151, 90, 0.35);
+  --ink: #0b1a2e;
+  --paper: #faf8f4;
+  --muted: #6b6760;
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --border-radius: 4px;
+}
+
+/* ---------- Base ---------- */
+body {
+  background-color: var(--paper);
+  color: #2b2a28;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+/* Links sem o "pulo" de zoom; o efeito fica nos cards e botões */
+a:hover {
+  transform: none;
+}
+
+/* ---------- Header ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--gold-soft);
+}
+
+.header-main {
+  background-color: transparent;
+  gap: 0.6rem;
+  padding-block: 0.9rem;
+}
+
+.header-main > img {
+  width: 7rem;
+}
+
+.header-main ul {
+  gap: 2.2rem;
+}
+
+.header-main ul a {
+  position: relative;
+  padding-bottom: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.header-main ul a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.header-main ul a:hover {
+  color: var(--ink);
+}
+
+.header-main ul a:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Hero (Home) ---------- */
+.slideshow {
+  height: 88vh;
+  min-height: 520px;
+}
+
+.slideshow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 26, 46, 0.15) 0%,
+    rgba(11, 26, 46, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+.card-container {
+  position: relative;
+  align-items: flex-end;
+}
+
+.card-content {
+  position: relative;
+  z-index: 2;
+  width: min(44rem, 92%);
+  margin: 0 auto 3rem;
+  transform: none;
+  padding: 2.4rem 2.2rem;
+  background: rgba(11, 26, 46, 0.62);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--gold-soft);
+  border-radius: 2px;
+  gap: 1.4rem;
+}
+
+.text-box h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  color: #fff;
+}
+
+.text-box h2::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 1px;
+  margin: 1rem auto 0;
+  background: var(--gold);
+}
+
+.text-box p {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1.05rem;
+}
+
+.button-box .btn {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.button-box .btn:hover {
+  background-color: var(--gold);
+  color: var(--ink);
+}
+
+/* ---------- Seções (Home / Sobre) ---------- */
+#maps,
+#maps h2,
+#about h2,
+#contacts h2 {
+  font-family: var(--font-display);
+}
+
+#maps {
+  background-color: var(--paper);
+  padding-block: 4rem;
+}
+
+#maps h2,
+#about #about-geral h2 {
+  font-size: 2.1rem;
+  color: var(--ink);
+}
+
+#maps h2::after,
+#about #about-geral h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin: 0.8rem auto 0;
+  background: var(--gold);
+}
+
+.map-item h3 {
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+}
+
+.map-container {
+  border: 1px solid var(--gold-soft);
+  border-radius: 2px;
+  box-shadow: 0 10px 30px rgba(11, 26, 46, 0.08);
+}
+
+#about {
+  color: #3a3834;
+}
+
+#about p {
+  line-height: 1.8;
+}
+
+/* ---------- Contatos ---------- */
+#contacts {
+  background-color: #fff;
+  border-top: 1px solid var(--gold-soft);
+  padding-block: 2.5rem;
+}
+
+#contacts .title h2 {
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+#contacts p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.social-media img {
+  transition: opacity 0.2s ease;
+}
+
+.social-media a:hover img {
+  opacity: 0.7;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: 0;
+  padding: 0.55rem 1rem;
+  background-color: var(--ink);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.7rem;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------- Catálogo ---------- */
+#search-input {
+  border: 1px solid var(--gold-soft);
+  border-radius: 2px;
+  background: #fff;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+#search-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184, 151, 90, 0.18);
+}
+
+.filter-container {
+  gap: 1.6rem;
+}
+
+.filter-container label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.filter-container input[type="radio"] {
+  accent-color: var(--gold);
+}
+
+.grid-container,
+#catalogo-grid {
+  gap: 1.6rem;
+}
+
+.card,
+.image-wrapper {
+  border: 1px solid rgba(11, 26, 46, 0.08);
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(11, 26, 46, 0.07);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover,
+.image-wrapper:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(11, 26, 46, 0.14);
+}
+
+.card img,
+.image-wrapper img {
+  border-radius: 0;
+  transition: transform 0.6s ease;
+}
+
+.card:hover img,
+.image-wrapper:hover img {
+  transform: scale(1.04);
+}
+
+.card,
+.image-wrapper {
+  overflow: hidden;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  padding: 0.9rem 0.5rem 1rem;
+  color: var(--ink);
+}
+
+.image-info {
+  padding: 0.9rem 1rem 1.1rem;
+  text-align: left;
+}
+
+.image-info h3 {
+  font-size: 1.45rem;
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+
+.image-info p {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.image-info p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.back-button {
+  padding: 0.8rem 2rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.back-button:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 600px) {
+  .header-main ul {
+    gap: 1.1rem;
+  }
+
+  .header-main ul a {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+  }
+
+  .card-content {
+    padding: 1.6rem 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* ---------- Clientes / parceiros (about): mantém o fundo escuro ---------- */
+.partners-grid .card {
+  background-color: var(--color-primary);
+  border: 0;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(11, 26, 46, 0.18);
+}
+
+.partners-grid .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(11, 26, 46, 0.22);
+}
+
+.partners-grid .card:hover img {
+  transform: none;
+}
+
+/* Cartões de texto têm altura fixa: espaçamento de linha compacto */
+.grid-item-p p {
+  line-height: 1.25;
+  margin: 0;
+}
+
+.grid-item-p {
+  max-height: none;
+  min-height: 60px;
+}
+
+/* ---------- Missão / Visão / Valores (about) ---------- */
+#about #vision .card {
+  background-color: var(--ink);
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 1.8rem 1.6rem;
+  text-align: center;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+#about #vision .card:hover {
+  transform: none;
+  box-shadow: 0 6px 22px rgba(11, 26, 46, 0.07);
+}
+
+#about #vision h2 {
+  color: #fff;
+  font-size: 1.7rem;
+}
+
+#about #vision h2::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  margin: 0.7rem auto 0;
+  background: var(--gold);
+}
+
+#about #vision p,
+#about #vision ul {
+  padding-top: 1.1rem;
+  text-align: center;
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+
+#about #vision ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+#about #vision li {
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+/* Desktop: 3 caixas do mesmo tamanho (a de maior conteúdo define a altura) */
+@media (min-width: 769px) {
+  #about #vision {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 18rem));
+    justify-content: center;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+
+  #about #vision .card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-main ul {
+    gap: 0.8rem;
+  }
+
+  .header-main ul a {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Espaçamento mais compacto entre seções (about) ---------- */
+.partners-grid {
+  padding: 1.2rem 1.25rem;
+}
+
+.partners-grid h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.partners-grid p {
+  margin-block: 0.4rem 0.9rem;
+}
+
+#about #vision {
+  margin-block: 2.2rem;
+}
+
+#about #about-geral {
+  margin-top: 2.2rem;
+}
+
+/* Cartões de texto (Outros Estados, Residencial, Edifícios): centralizados e compactos */
+.grid-item-p {
+  padding: 0.5rem 0.6rem;
+  min-height: 56px;
+  text-align: center;
+}
+
+.grid-item-p p {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.grid-item-p p span {
+  font-size: 0.78rem;
+}
+
+/* =========================================================
+   Refinamento da paleta (mesmas cores, uso mais disciplinado)
+   - dourado só em detalhes (linhas, hover, botão principal)
+   - tom neutro "pedra" para alternar fundos
+   - bloco de contatos escuro como seção de destaque
+   - sem azul vivo residual
+   ========================================================= */
+:root {
+  --sand: #ece8e0;
+  --ink-deep: #091524;
+  --ink-soft: #10233a;
+  --line: rgba(11, 26, 46, 0.12);
+}
+
+/* Dourado reduzido: bordas e contornos neutros */
+header {
+  border-bottom-color: var(--line);
+}
+
+.map-container {
+  border-color: var(--line);
+}
+
+#search-input {
+  border-color: var(--line);
+}
+
+#contacts {
+  border-top: 0;
+}
+
+/* Fundo "pedra" para dar ritmo às seções */
+#maps {
+  background-color: var(--sand);
+}
+
+/* Contatos: claro (como antes) e compacto */
+#contacts {
+  background-color: #fff;
+  padding-block: 0.9rem;
+}
+
+#contacts .contacts-wrapper {
+  gap: 0.6rem;
+}
+
+#contacts .title h2 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+#contacts p {
+  line-height: 1.4;
+  font-size: 0.9rem;
+}
+
+#contacts .address,
+#contacts .phone {
+  padding-block: 0;
+}
+
+#contacts .social-media img {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+/* Sem azul vivo residual (botões do admin) */
+.upload-form button[type="submit"],
+#edit-form button[type="submit"],
+form button[type="submit"] {
+  background-color: var(--ink);
+  border-radius: 0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+form button[type="submit"]:hover {
+  background-color: var(--gold);
+  color: var(--ink);
+}
