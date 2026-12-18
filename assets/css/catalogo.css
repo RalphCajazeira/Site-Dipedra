@@ -1,7 +1,7 @@
 /* catalogo.css */
 
-@import url("global.css");
-@import url("components.css");
+@import url("global.css?v=5");
+@import url("components.css?v=5");
 
 .catalogo-content {
   padding: var(--spacing-4) 0;

@@ -42,6 +42,13 @@ body {
   height: 100%;
 }
 
+/* Padrão visual das páginas: "caixa" com fundo cinza claro e recuo ao redor */
+body {
+  padding: 1rem;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
 .page-container {
   display: flex;
   flex-direction: column;
