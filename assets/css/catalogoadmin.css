@@ -97,3 +97,21 @@
   gap: 1rem;
   padding: var(--spacing-4);
 }
+
+/* Botões de envio do formulário (antes herdavam o estilo global de blocos.css) */
+.upload-form button[type="submit"],
+#edit-form button[type="submit"],
+form button[type="submit"] {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #1976d2;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+form button[type="submit"]:hover {
+  background-color: #1565c0;
+}

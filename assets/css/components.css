@@ -15,6 +15,9 @@
 .header-main ul {
   display: flex;
   gap: var(--spacing-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .header-main ul a {
@@ -60,6 +63,11 @@ footer {
   padding-block: var(--spacing-3);
 }
 
+.criacao h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
 .criacao {
   margin-block: 4rem;
   text-align: center;
@@ -77,6 +85,10 @@ footer {
     text-align: left;
   }
 
+  #contacts .address .title {
+    justify-content: flex-start;
+  }
+
   #contacts .social-media {
     justify-content: center;
     align-items: center;
@@ -84,5 +96,9 @@ footer {
 
   #contacts .phone {
     text-align: right;
+  }
+
+  #contacts .phone .title {
+    justify-content: flex-end;
   }
 }
