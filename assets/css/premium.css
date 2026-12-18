@@ -612,3 +612,38 @@ form button[type="submit"]:hover {
   background-color: var(--gold);
   color: var(--ink);
 }
+
+/* ---------- Catálogo no celular: sem estourar a largura ---------- */
+@media (max-width: 600px) {
+  #search-input {
+    width: 92%;
+    padding: 0.8rem 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  .filter-container {
+    flex-wrap: wrap;
+    gap: 0.7rem 1.1rem;
+    padding: 0 0.75rem;
+  }
+
+  .filter-container > div {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .filter-container label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+
+  .filter-container input[type="radio"] {
+    margin: 0;
+  }
+
+  .grid-container,
+  #catalogo-grid {
+    padding-inline: 0.75rem;
+  }
+}
